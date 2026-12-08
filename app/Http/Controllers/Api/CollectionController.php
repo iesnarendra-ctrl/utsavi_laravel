@@ -53,8 +53,8 @@ class CollectionController extends Controller
     /** GET /api/collection/{slug}?page=N: one category with its products, 20 per page. */
     public function show(Request $request, string $slug): JsonResponse
     {
-        // Same lookup as Laravel: by slug, whatever the category's status.
-        $info = ProductCategory::where('slug_url', $slug)->first();
+        // 2026-12-08: inactive categories are 404 (Laravel still showed them to anyone with the link).
+        $info = ProductCategory::where('slug_url', $slug)->where('status', 1)->first();
         if (is_null($info)) {
             return response()->json(['message' => 'Not found'], 404);
         }

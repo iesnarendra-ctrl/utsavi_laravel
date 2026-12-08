@@ -130,18 +130,22 @@ public function sendcontact(Request $request)
 
     // ---------- 2) Validation: only name, email and the captcha are required ----------
     $validator = Validator::make($request->all(), [
-        'name'                 => 'required|string',
-        'email'                => 'required|email',
+        // 2026-12-08: length limits, so nobody can fill the database and the mails with huge texts
+        'name'                 => 'required|string|max:100',
+        'email'                => 'required|email|max:191',
         'phone'                => 'nullable|string|max:60',
-        'city'                 => 'nullable|string',
-        'messages'             => 'nullable|string',
-        'page_url'             => 'nullable|string',
+        'city'                 => 'nullable|string|max:100',
+        'messages'             => 'nullable|string|max:5000',
+        'page_url'             => 'nullable|string|max:500',
         'g-recaptcha-response' => ['required', new ReCaptcha],
     ], [
         'name.required'                 => 'Please enter your name.',
         'email.required'                => 'Please enter your email address.',
         'email.email'                   => 'Please enter a valid email address (for example name@example.com).',
         'phone.max'                     => 'Please enter a shorter phone number (max 60 characters).',
+        'name.max'                      => 'Please enter a shorter name (max 100 characters).',
+        'city.max'                      => 'Please enter a shorter city name (max 100 characters).',
+        'messages.max'                  => 'Please shorten your message (max 5000 characters).',
         'g-recaptcha-response.required' => 'Please tick the "I am not a robot" box and submit again.',
     ]);
 

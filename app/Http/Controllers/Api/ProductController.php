@@ -28,8 +28,8 @@ class ProductController extends Controller
     /** GET /api/product/{slug} */
     public function show(string $slug): JsonResponse
     {
-        // Same lookup as Laravel: by slug, whatever the product's status.
-        $info = Product::where('slug_url', $slug)->first();
+        // 2026-12-08: inactive products are 404 (Laravel still showed them to anyone with the link).
+        $info = Product::where('slug_url', $slug)->where('status', 1)->first();
         if (is_null($info)) {
             return response()->json(['message' => 'Not found'], 404);
         }
@@ -44,7 +44,7 @@ class ProductController extends Controller
         // rel_product is a comma-separated list of product ids (Product::rel_prod: whereIn, limit 10)
         $relatedIds = array_values(array_filter(array_map('intval', explode(',', (string) $info->rel_product))));
         $related = $relatedIds
-            ? Product::whereIn('id', $relatedIds)->limit(10)->get()->map(fn ($p) => [
+            ? Product::whereIn('id', $relatedIds)->where('status', 1)->limit(10)->get()->map(fn ($p) => [
                 'title' => $p->title,
                 'slug'  => $p->slug_url,
                 'price' => trim((string) $p->price),

@@ -27,8 +27,8 @@ class PageController extends Controller
     /** GET /api/page/{slug} */
     public function show(string $slug): JsonResponse
     {
-        // Same lookup as Laravel: by slug, whatever the page's status.
-        $info = Cms::where('slug_url', $slug)->first();
+        // 2026-12-08: inactive pages are 404 (Laravel still showed them to anyone with the link).
+        $info = Cms::where('slug_url', $slug)->where('status', 1)->first();
         if (is_null($info)) {
             return response()->json(['message' => 'Not found'], 404);
         }

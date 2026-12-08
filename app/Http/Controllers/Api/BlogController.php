@@ -143,8 +143,8 @@ class BlogController extends Controller
      */
     public function category(string $slug): JsonResponse
     {
-        // Same lookup as Laravel (it does not check the category's status)
-        $info = Blogcat::where('slug_url', $slug)->first();
+        // 2026-12-08: inactive blog categories are 404
+        $info = Blogcat::where('slug_url', $slug)->where('status', 1)->first();
         if (is_null($info)) {
             return response()->json(['message' => 'Not found'], 404);
         }
