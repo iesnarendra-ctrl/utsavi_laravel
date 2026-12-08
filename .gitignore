@@ -1,0 +1,34 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+
+# Files uploaded from the admin panel (/utpanel): content, not code. Kept out of git so a deploy
+# from GitHub never removes or replaces images uploaded on the server. Back them up separately.
+/public/banner_images/
+/public/blog_images/
+/public/brand_images/
+/public/category_images/
+/public/cms_images/
+/public/contant_images/
+/public/gallery_images/
+/public/general_images/
+/public/product_images/
+/public/product_more_images/
+/public/uploads/
+/public/video_images/

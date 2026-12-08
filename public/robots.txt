@@ -1,0 +1,12 @@
+User-Agent: *
+Disallow: /utpanel/
+Disallow: /login/
+Disallow: /?amp
+Disallow: /?nonamp=1
+Disallow: /?
+
+User-Agent: Googlebot-Mobile
+Allow: /
+
+Sitemap: https://www.uthsavi.com/sitemap.xml
+Sitemap: https://www.uthsavi.com/image-sitemap.xml
